@@ -1,0 +1,78 @@
+name: ChatModifier
+prefix: ChatModifier
+description: "Chat modifier plugin for a school Minecraft server"
+version: ${version}
+
+main: pl.szczerbal.ChatModifier
+api-version: '1.20'
+load: POSTWORLD
+
+author: 'Dominik (dc: Dominos111G)'
+
+softdepend: [ LuckPerms ]
+
+commands:
+  shout:
+    description: Sends a message to the entire server — time-limited
+    usage: /<command> <message>
+    aliases: [ krzyk ]
+    log: false
+  global:
+    description: Sends a message to the entire server — for staff
+    usage: /<command> <message>
+    permission: chatmodifier.command.global
+    aliases: [ ]
+    log: false
+  msg:
+    description: Sends a private message to a player
+    usage: /msg <player> <message>
+    aliases: [ tell, w, message ]
+    log: false
+  reply:
+    description: Replies to the last received private message
+    usage: /<command> <message>
+    aliases: [ ]
+    log: false
+  spy:
+    description: Intercepts chat and private messages (staff only)
+    usage: /spy [chat|msg]
+    permission: chatmodifier.spy
+    aliases: [ ]
+    log: false
+  mute:
+    description: Mutes a player (prevents them from sending chat messages)
+    usage: /mute <player> [duration] [reason]
+    permission: chatmodifier.command.mute
+    aliases: [ ]
+    log: false
+  unmute:
+    description: Unmutes a previously muted player
+    usage: /unmute <player>
+    permission: chatmodifier.command.mute
+    aliases: [ ]
+    log: false
+  cm:
+    description: ChatModifier meta-command (mute/unmute/history)
+    usage: /cm <mute|unmute|history> [args]
+    aliases: [ chatmodifier ]
+    log: false
+
+permissions:
+  chatmodifier.cooldown.bypass:
+    description: Allows bypassing the chat message cooldown
+    default: false
+  chatmodifier.command.global:
+    description: Allows using /global or /g
+    default: false
+  chatmodifier.spy:
+    description: Allows intercepting messages via /spy
+    default: op
+  chatmodifier.seehidden:
+    description: Allows seeing hidden/vanished players in /msg tab-complete
+    default: false
+  chatmodifier.command.mute:
+    description: Allows using /mute, /unmute, and /cm mute|unmute
+    default: op
+  chatmodifier.command.history:
+    description: Allows using /cm history
+    default: op

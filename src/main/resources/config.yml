@@ -1,0 +1,97 @@
+plugin:
+  name: "Chat Modifier"
+
+# ------- [ CHAT ] ------- #
+chat:
+  distance: 32      # Message radius in blocks. Set to 0 for infinite range.
+  cooldown: 1500    # Time between messages in milliseconds.
+
+  # Allowed characters regex — do not edit unless you know what you are doing!
+  allowed-chars: '^[a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ _\-\.\(\)\[\]\{\}!@#$%^&*\\|/<>;:\"?+=~'',]+$'
+
+  # Block repeated messages
+  anti-repeat:
+    enabled: true
+    history: 3   # How many past messages to check (1–5)
+
+  # Block links and email addresses
+  block-links: true
+  block-emails: true
+
+# ------- [ WORD FILTER ] ------- #
+word-filter:
+  # Language files to load from the bannedWords/ folder.
+  # Available out of the box: pl, en
+  languages: [ en, pl ]
+  # Additional custom words to always block (severity: MEDIUM).
+  extra: []
+  # If true: blocked messages are completely rejected (player sees an error, message not sent).
+  # If false: message is sent with banned words censored (first and last letter kept, middle replaced with ***).
+  hard-block: false
+
+# ------- [ GLOBAL ] ------- #
+global:
+  enabled: true
+
+# ------- [ SHOUT ] ------- #
+shout:
+  enabled: true
+  cooldown: 60000   # Cooldown between uses in milliseconds.
+
+# ------- [ AUTO-MUTE ] ------- #
+# Players who repeatedly use inappropriate language are muted automatically.
+# window   = time period in milliseconds during which violations are counted.
+# count    = number of violations in the window that triggers a mute.
+# duration = how long the mute lasts, in milliseconds.
+auto-mute:
+  enabled: true
+  low:
+    window: 1500000    # 25 minutes
+    count: 3
+    duration: 1800000  # 30 minutes
+  medium:
+    window: 2700000    # 45 minutes
+    count: 3
+    duration: 3600000  # 1 hour
+  high:
+    window: 300000     # 5 minutes (irrelevant — count is 1)
+    count: 1
+    duration: 3600000  # 1 hour
+
+# ------- [ LOGGING ] ------- #
+logging:
+  # Master switch — set to false to disable all chat logging.
+  enabled: true
+  # Also write clean (non-blocked) messages to the log.
+  # If false, only blocked messages are logged.
+  log-clean: true
+
+# ------- [ REQUIREMENTS ] ------- #
+# Players must mine a certain number of blocks before they can use a feature.
+# Set enabled: false to disable the requirement.
+# block: any Bukkit Material name (e.g. DIRT, STONE, OAK_LOG)
+requirements:
+  chat:
+    enabled: true
+    block: DIRT
+    amount: 10
+  shout:
+    enabled: true
+    block: STONE
+    amount: 10
+
+# ------- [ COMMANDS ] ------- #
+# Extra aliases registered at server startup (in addition to built-in ones).
+# Built-in aliases: shout=[krzyk, s]  global=[g]  msg=[tell, w, message]  reply=[r]
+# Restart the server after changing these values.
+commands:
+  shout:
+    extra-aliases: [ sh ]
+  global:
+    extra-aliases: [ gl ]
+  msg:
+    extra-aliases: []
+  reply:
+    extra-aliases: [ re ]
+  spy:
+    extra-aliases: []

@@ -1,0 +1,40 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+*.swp
+*.swo
+*~
+
+# Gradle
+.gradle/
+build/
+out/
+.idea_modules/
+
+# Compiler
+*.class
+*.jar
+# Wyjatek: wrapper Gradle MUSI byc w repo (inaczej CI nie zbuduje projektu)
+!gradle/wrapper/gradle-wrapper.jar
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Server/testing
+run/
+server/
+*.log
+
+# Misc
+.settings/
+.project
+.classpath
+*.bak
+gradle-app.setting
+
+# Java crash logs
+hs_err_pid*

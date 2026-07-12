@@ -1,0 +1,119 @@
+# ChatModifier language file
+# Available placeholders are documented per key.
+
+# --- General --- #
+error:
+  players-only: "&c[CM] Only players can use this command!"
+  no-permission: "&c[CM] You don't have permission to use this command!"
+
+# --- Chat --- #
+chat:
+  cooldown: "&c[CM] Wait a moment before sending another message!"
+  # {distance} = block radius configured in config.yml
+  no-recipients: "&c[CM] Nobody heard you - No players within {distance} blocks!"
+  message-not-sent: "&c[CM] Message was not sent!"
+  # The blocked chars list is appended after this prefix
+  blocked-chars: "&cBlocked characters: "
+  inappropriate: "&4[CM] Inappropriate message! Think it's a mistake? Report it on Discord."
+  # {message} = the flagged message text
+  inappropriate-msg: "&o&4Message: {message}"
+  # Shown to sender when hard-block is false and the message was censored instead of blocked
+  censored: "&e[CM] A word in your message was censored."
+  # Anti-repeat
+  repeat: "&c[CM] Don't repeat the same message!"
+  # Link / email blocking
+  link-blocked: "&c[CM] Links are not allowed in chat!"
+  email-blocked: "&c[CM] Email addresses are not allowed in chat!"
+  # Displayed as "You" in private-message arrows (e.g. "You → PlayerName")
+  you: "You"
+
+# --- Shout (/krzyk) --- #
+shout:
+  usage: "&c[CM] Usage: /shout <message>"
+  disabled: "&c[CM] The /shout command is currently disabled!"
+  # {minutes} and {seconds} = remaining cooldown time
+  cooldown: "&c[CM] You must wait {minutes}min. {seconds}s. before using this command again."
+
+# --- Global (/global) --- #
+global:
+  usage: "&c[CM] Usage: /g|lobal| <message>"
+  disabled: "&c[CM] The /global command is currently disabled!"
+
+# --- Private message (/msg) --- #
+msg:
+  usage: "&c[CM] Usage: /msg <player> <message>"
+  # {name} = target player name
+  offline: "&c[CM] Player {name} is offline!"
+  self: "&c[CM] You can't send a message to yourself!"
+  recipient-offline: "&c[CM] The player you were talking to is now offline!"
+  # Shown to sender when the target is vanished/spectator
+  recipient-hidden: "&c[CM] Player is offline!"
+
+# --- Reply (/r) --- #
+reply:
+  usage: "&c[CM] Usage: /reply <message>"
+  no-conversation: "&c[CM] You have no one to continue a conversation with!"
+  no-conversation-hint: "&7Use /msg <player> <message> first."
+
+# --- Spy (/spy) --- #
+spy:
+  header: "&6=------- [SPY] -------="
+  footer: "&6=--------------------="
+  chat-label: "&7   Chat Spy:"
+  msg-label: "&7   MSG Spy: "
+  on: "&a✔"
+  off: "&c✘"
+  usage: "&7Usage: /spy < chat | msg >"
+  chat-enabled: "&6[CM] &eChat Spy: &a✔ Enabled"
+  chat-disabled: "&6[CM] &eChat Spy: &c✘ Disabled"
+  chat-enabled-info: "&7You will now receive all chat messages regardless of distance."
+  msg-enabled: "&6[CM] &eMSG Spy: &a✔ Enabled"
+  msg-disabled: "&6[CM] &eMSG Spy: &c✘ Disabled"
+  msg-enabled-info: "&7You are now intercepting all private messages."
+  invalid-arg: "&c[CM] Invalid argument! Use: /spy < chat | msg >"
+
+# --- Mute --- #
+mute:
+  # {time} = remaining mute duration (e.g. "30m 0s") or the permanent-label value
+  blocked: "&c[CM] You are currently muted. Time remaining: &e{time}&c."
+  # {time} = duration of the applied auto-mute
+  auto-muted: "&4[CM] You have been automatically muted for &c{time}&4 due to repeated inappropriate language."
+
+  # Shown in formatted durations when a mute has no expiry
+  permanent-label: "permanent"
+
+  # /mute command feedback
+  usage: "&c[CM] Usage: /mute <player> [duration] [reason]   (e.g. 30m, 1h, 7d)"
+  unmute-usage: "&c[CM] Usage: /unmute <player>"
+  not-found: "&c[CM] Player &e{player}&c not found or offline!"
+  not-muted: "&c[CM] Player &e{player}&c is not muted."
+  invalid-duration: "&c[CM] Invalid duration. Examples: 30s  5m  1h  2d  7w"
+  # {player} {time} = target name and formatted duration
+  success: "&a[CM] Player &e{player}&a has been muted for &e{time}&a."
+  success-permanent: "&a[CM] Player &e{player}&a has been permanently muted."
+  unmute-success: "&a[CM] Player &e{player}&a has been unmuted."
+  # Shown to the muted/unmuted player
+  player-notified: "&c[CM] You have been muted by &e{admin}&c for &e{time}&c."
+  player-notified-permanent: "&c[CM] You have been permanently muted by &e{admin}&c."
+  player-unmuted: "&a[CM] You have been unmuted by &e{admin}&a."
+
+# --- Chat requirements --- #
+requirements:
+  # {amount} = required count, {block} = block name, {progress} = "current/required Block Name"
+  chat-locked: "&c[CM] You haven't unlocked chat yet! Mine &e{progress}&c to start chatting."
+  shout-locked: "&c[CM] You haven't unlocked /shout yet! Mine &e{progress}&c to use it."
+  # Shown once when the requirement is first met
+  unlocked-chat: "&a[CM] You've unlocked chat! You can now send messages to other players."
+  unlocked-shout: "&a[CM] You've unlocked /shout! You can now broadcast messages to the server."
+
+# --- /cm meta-command --- #
+cm:
+  usage: "&7[CM] Usage: /cm <mute|unmute|history> [args]"
+
+# --- /cm history --- #
+history:
+  usage: "&c[CM] Usage: /cm history <player> <all|disallowed|mutes>"
+  # {player} = player name, {type} = all / disallowed / mutes
+  header: "&6=--- History: &e{player} &6[{type}] ---="
+  footer: "&8Showing last {count} entries."
+  no-entries: "&7No entries found."
