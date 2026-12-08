@@ -11,7 +11,7 @@ OUT_DIR = ".github/assets"
 os.makedirs(OUT_DIR, exist_ok=True)
 
 def fetch_data(chart_id):
-    url = f"https://bstats.org/{PLUGIN_ID}/charts/{chart_id}/data/?maxElements=144"
+    url = f"https://bstats.org/api/v1/plugins/{PLUGIN_ID}/charts/{chart_id}/data/?maxElements=144"
     req = urllib.request.Request(url, headers={"User-Agent": "bStats-Chart-Generator"})
     with urllib.request.urlopen(req) as resp:
         return json.loads(resp.read().decode("utf-8"))
