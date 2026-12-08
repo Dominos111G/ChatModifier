@@ -33,6 +33,8 @@ import java.io.File;
 import java.lang.reflect.Constructor;
 import java.util.List;
 
+import org.bstats.bukkit.Metrics;
+
 public class ChatModifier extends JavaPlugin {
     private MessageManager messageManager;
     private SpyManager spyManager;
@@ -45,6 +47,12 @@ public class ChatModifier extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        // ============================================================
+        // bStats Configuration
+        int pluginId = 35942;
+        Metrics metrics = new Metrics(this, pluginId);
+        // ============================================================
+
         String version = resolveMinecraftVersion();
         getLogger().info("Detected Minecraft server version: " + version);
 

@@ -4,6 +4,17 @@
 
 ChatModifier overhauls chat and player communication — it scopes messages to a configurable radius, handles private messages, staff broadcasts, an admin spy mode, a word filter with auto-mute, and optional chat unlock requirements. It optionally integrates with LuckPerms to display rank prefixes.
 
+## 📊 Statistics
+
+<p align="center">
+  <a href="https://bstats.org/plugin/bukkit/SimpleCommands/35869">
+    <img src="https://raw.githubusercontent.com/Dominos111G/SimpleCommands/master/.github/assets/servers.svg" alt="Active Servers" width="49%" />
+  </a>
+  <a href="https://bstats.org/plugin/bukkit/SimpleCommands/35869">
+    <img src="https://raw.githubusercontent.com/Dominos111G/SimpleCommands/master/.github/assets/players.svg" alt="Total Players" width="49%" />
+  </a>
+</p>
+
 ## ✨ Features
 
 ### 📡 Local chat with range
@@ -333,6 +344,7 @@ Delete `plugins/ChatModifier/lang.yml` and restart the server to regenerate it. 
 ## 🔗 Links
 
 - **GitHub:** https://github.com/Dominos111G/ChatModifier
+- **Modrinth:** https://modrinth.com/plugin/chatmodifier
 - **Issues:** https://github.com/Dominos111G/ChatModifier/issues
 
 ## 📝 License

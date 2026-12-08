@@ -1,10 +1,11 @@
 plugins {
+    id("com.gradleup.shadow") version "9.3.1" // bStats
     id("java-library")
     id("xyz.jpenilla.run-paper") version "3.0.2"
 }
 
 group = "pl.szczerbal"
-version = "0.2.0"
+version = "0.3.0"
 
 repositories {
     mavenCentral()
@@ -12,6 +13,8 @@ repositories {
 }
 
 dependencies {
+    implementation("org.bstats:bstats-bukkit:3.2.1") // bStats
+
     // Compile against the latest 1.21 API — uses only APIs available since 1.20.1,
     // so the plugin runs on all targeted versions without runtime issues.
     compileOnly("io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT")
@@ -34,6 +37,30 @@ sourceSets {
 }
 
 tasks {
+    // ============================================================
+    // bStats Configuration (START)
+    // ============================================================
+    shadowJar {
+        archiveFileName.set("ChatModifier-${project.version}.jar")
+        configurations = project.configurations.runtimeClasspath.map { setOf(it) }
+
+        dependencies {
+            // Only merge bStats into the final jar, no other dependencies
+            exclude { it.moduleGroup != "org.bstats" }
+        }
+
+        // Relocate bStats into the plugin's package to avoid conflicts with other
+        // plugins using bStats
+        relocate("org.bstats", project.group.toString())
+    }
+
+    build {
+        dependsOn(shadowJar)
+    }
+    // ============================================================
+    // bStats Configuration (END)
+    // ============================================================
+
     runServer {
         minecraftVersion("1.20.6")
         jvmArgs("-Xms1G", "-Xmx4G")
